@@ -1,0 +1,47 @@
+{% extends 'Views/layouts/app.html' %}
+
+{% block title %}Tambah User{% endblock %}
+{% block page_header%}
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row g-2 align-items-center">
+            <div class="col">
+                <h2 class="page-title">
+                    Tambah User
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <form action="/user/store" method="post">
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label for="full-name" class="form-label required">Full name</label>
+                <input type="text" id="full-name" name="name" class="form-control" autocomplete="off">
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label required">Email</label>
+                <input type="email" id="email" name="email" class="form-control" autocomplete="off">
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone number</label>
+                <input type="tel" id="phone" name="no_hp" class="form-control" autocomplete="off">
+            </div>
+            <div class="mb-3">
+                <label class="form-check">
+                    <input type="checkbox" id="is-admin" name="is_admin" class="form-check-input">
+                    <span class="form-check-label">Is admin</span>
+                </label>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button class="btn btn-primary">Simpan</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

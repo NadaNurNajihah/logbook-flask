@@ -1,0 +1,171 @@
+{% extends 'Views/layouts/app.html' %}
+
+{% block title %}Presensi{% endblock %}
+{% block page_header%}
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h2 class="page-title">
+          Presensi
+        </h2>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <div class="btn-list">
+          <a class="btn btn-primary d-none d-sm-inline-block" data-bs-target="#modal-presensi" data-bs-toggle="modal">
+            <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+              <path d="M12 5l0 14"></path>
+              <path d="M5 12l14 0"></path>
+            </svg>
+            Tambah Presensi
+          </a>
+          <a class="btn btn-primary d-sm-none btn-icon" data-bs-target="#modal-presensi" data-bs-toggle="modal">
+            <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+              <path d="M12 5l0 14"></path>
+              <path d="M5 12l14 0"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Tanggal Masuk</th>
+          <th>Jam Masuk</th>
+          <th>Foto</th>
+          <th>Tanggal Keluar</th>
+          <th>Jam Keluar</th>
+        </tr>
+      </thead>
+      <tbody>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="modal modal-blur fade" id="modal-presensi" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add a new team</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-3 align-items-end justify-content-center">
+          <div class="text-center d-flex flex-column align-items-center">
+            <video id="camera" autoplay playsinline style="display: none; width: 100%; max-height: 300px; border: 1px solid #ccc;"></video>
+            <img id="captured-image" style="display: none; width: 100%; max-height: 300px; border: 1px solid #ccc;" />
+            <a href="#" id="add-image-btn" class="avatar avatar-upload rounded">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                <path d="M12 5l0 14"></path>
+                <path d="M5 12l14 0"></path>
+              </svg>
+              <span class="avatar-upload-text">Add Image</span>
+            </a>
+            <button id="capture-btn" class="btn btn-primary mt-3" style="display: none;">Ambil Gambar</button>
+            <button id="retake-btn" class="btn btn-secondary mt-3" style="display: none;">Ambil Ulang</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn me-auto" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Add Team</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const modal = document.getElementById('modal-presensi');
+  const camera = document.getElementById('camera');
+  const capturedImage = document.getElementById('captured-image');
+  const addImageBtn = document.getElementById('add-image-btn');
+  const captureBtn = document.getElementById('capture-btn');
+  const retakeBtn = document.getElementById('retake-btn');
+
+  let stream = null;
+  let track = null;
+
+  // Open camera
+  function startCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then((mediaStream) => {
+        stream = mediaStream;
+        camera.srcObject = stream;
+        camera.style.display = 'block';
+        capturedImage.style.display = 'none';
+        addImageBtn.style.display = 'none';
+        captureBtn.style.display = 'block';
+        retakeBtn.style.display = 'none';
+      })
+      .catch((error) => console.error('Error accessing camera:', error));
+  }
+
+  // Stop camera
+  function stopCamera() {
+    if (stream) {
+      track = stream.getTracks()[0];
+      track.stop();
+      camera.srcObject = null;
+    }
+  }
+
+  // Capture image
+  function captureImage() {
+    const canvas = document.createElement('canvas');
+    canvas.width = camera.videoWidth;
+    canvas.height = camera.videoHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(camera, 0, 0, canvas.width, canvas.height);
+    capturedImage.src = canvas.toDataURL('image/png');
+    capturedImage.style.display = 'block';
+    camera.style.display = 'none';
+    stopCamera();
+    captureBtn.style.display = 'none';
+    retakeBtn.style.display = 'block';
+  }
+
+  // Event listeners
+  addImageBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    startCamera();
+  });
+
+  captureBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    captureImage();
+  });
+
+  retakeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    startCamera();
+  });
+
+  modal.addEventListener('hidden.bs.modal', () => {
+    stopCamera();
+    addImageBtn.style.display = 'block';
+    captureBtn.style.display = 'none';
+    retakeBtn.style.display = 'none';
+    capturedImage.style.display = 'none';
+  });
+</script>
+{% endblock %}
