@@ -8,6 +8,14 @@ class Absen(Supabase):
         )
         return response.data
 
+    def getAbsenByUserId(self, id):
+        response = (
+            self.supabase.table("absen")
+                .select("*")
+                .eq("user_id",id)
+                .execute()
+        )
+        return response.data
 
     def getAbsenById(self,id):
         response = (

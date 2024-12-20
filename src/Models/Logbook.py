@@ -18,11 +18,11 @@ class Logbook(Supabase):
         )
         return response.data
     
-    def getLogbookByEmail(self,email):
+    def getLogbookByAbsenId(self,absen_id):
         response = (
             self.supabase.table("logbook")
                 .select("*")
-                .eq("email",email)
+                .eq("absen_id",absen_id)
                 .execute()
         )
         return response.data

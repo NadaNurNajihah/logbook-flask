@@ -1,0 +1,42 @@
+{% extends 'Views/layouts/app.html' %}
+
+{% block title %}Tambah Logbook{% endblock %}
+{% block page_header%}
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row g-2 align-items-center">
+            <div class="col">
+                <h2 class="page-title">
+                    Tambah Logbook
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <form action="/absen/{{absen_id}}/logbook/store" method="post">
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label for="tanggal" class="form-label required">Masukkan Tanggal</label>
+                <input type="date" id="tanggal" name="tanggal" class="form-control" autocomplete="off">
+            </div>
+            <div class="mb-3">
+                <label for="jam" class="form-label required">Masukkan Jam</label>
+                <input type="time" id="jam" name="jam" class="form-control" autocomplete="off">
+            </div>
+            <div class="mb-3">
+                <label for="keterangan" class="form-label">Keterangan</label>
+                <input type="text" id="keterangan" name="keterangan" class="form-control" autocomplete="off">
+            </div>
+           
+        </div>
+        <div class="card-footer">
+            <button class="btn btn-primary">Simpan</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

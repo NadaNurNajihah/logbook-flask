@@ -1,0 +1,117 @@
+{% extends 'Views/layouts/app.html' %}
+
+{% block title %}Presensi{% endblock %}
+{% block page_header%}
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <a href="/" class="btn btn-outline-primary mb-3">Kembali</a>
+    <div class="row g-2 align-items-center">
+      <div class="col">
+
+        <h2 class="page-title">
+          Logbook
+        </h2>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <div class="btn-list">
+          <a class="btn btn-primary d-none d-sm-inline-block" href="/absen/{{absen_id}}/logbook/create">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+              <path d="M12 5l0 14"></path>
+              <path d="M5 12l14 0"></path>
+            </svg>
+            Tambah Logbook
+          </a>
+          <a class="btn btn-primary d-sm-none btn-icon" data-bs-target="#modal-presensi" data-bs-toggle="modal">
+            <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+              <path d="M12 5l0 14"></path>
+              <path d="M5 12l14 0"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div class="card-body">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Tanggal</th>
+          <th>Jam</th>
+          <th>Keterangan</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for item in logbook %}
+        <tr class="{{ loop.index % 2 == 0 and 'bg-light' or 'bg-azure-lt' }}">
+          <td class="text-black">{{ loop.index }}</td>
+          <td class="text-black">{{ item.tanggal }}</td>
+          <td class="text-black">{{ item.jam }}</td>
+          <td class="text-black">{{ item.keterangan }}</td>
+          <td class="text-end">
+            <a href="{{url_for('logbook_edit', absen_id=absen_id, id=item.id)}}" class="btn btn-primary btn-sm">Edit</a>
+            <button class="btn btn-sm btn-danger" data-bs-target="#modal-hapus-{{ item.id }}" data-bs-toggle="modal">Hapus</button>
+          </td>
+        </tr>
+        <div class="modal modal-blur fade" id="modal-hapus-{{ item.id }}" tabindex="-1" style="display: none;"
+          aria-hidden="true">
+          <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+            <div class="modal-content">
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              <div class="modal-status bg-danger"></div>
+              <div class="modal-body text-center py-4">
+                <!-- Download SVG icon from http://tabler-icons.io/i/alert-triangle -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="icon mb-2 text-danger icon-lg">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                  <path d="M12 9v4"></path>
+                  <path
+                    d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z">
+                  </path>
+                  <path d="M12 16h.01"></path>
+                </svg>
+                <h3>Yakin ingin dihapus?</h3>
+                <div class="modal-footer">
+                  <div class="w-100">
+                    <div class="row">
+                      <div class="col"><a href="#" class="btn w-100" data-bs-dismiss="modal">
+                          Batal
+                        </a></div>
+                      <div class="col">
+                        <form action="{{url_for('logbook_delete', absen_id=absen_id, id=item.id)}}" method="post">
+                          <button class="btn btn-danger w-100" data-bs-dismiss="modal" type="submit">
+                            Hapus
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

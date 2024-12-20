@@ -10,8 +10,24 @@
           Presensi
         </h2>
       </div>
+
       <div class="col-auto ms-auto d-print-none">
         <div class="btn-list">
+          <a class="btn btn-success d-none d-sm-inline-block" href="/absen/cetak-laporan">
+            <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-file-type-pdf">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+              <path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4" />
+              <path d="M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6" />
+              <path d="M17 18h2" />
+              <path d="M20 15h-3v6" />
+              <path d="M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1z" />
+            </svg>
+            Cetak Laporan
+          </a>
           <a class="btn btn-primary d-none d-sm-inline-block" data-bs-target="#modal-presensi" data-bs-toggle="modal">
             <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -50,10 +66,65 @@
           <th>Foto</th>
           <th>Tanggal Keluar</th>
           <th>Jam Keluar</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
-
+        {% for item in absen %}
+        <tr class="{{ loop.index % 2 == 0 and 'bg-light' or 'bg-azure-lt' }}">
+          <td class="text-black">{{ loop.index }}</td>
+          <td class="text-black">{{ item.tanggal }}</td>
+          <td class="text-black datetime" data-datetime="{{ item.created_at }}">{{ item.created_at }}</td>
+          <td class="">
+            {% if item.foto%}
+            <a href="/absen/{{item.id}}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-photo-check text-blue">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M15 8h.01" />
+                <path d="M11.5 21h-5.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v7" />
+                <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4" />
+                <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l.5 .5" />
+                <path d="M15 19l2 2l4 -4" />
+              </svg>
+            </a>
+            {% else %}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-photo-x text-danger">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M15 8h.01" />
+              <path d="M13 21h-7a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v7" />
+              <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l3 3" />
+              <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0" />
+              <path d="M22 22l-5 -5" />
+              <path d="M17 22l5 -5" />
+            </svg>
+            {% endif %}
+          </td>
+          <td >
+            {% if item.has_absen_keluar%}
+              {{ item.tanggal_keluar }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td>
+            {% if item.has_absen_keluar%}
+              {{ item.jam_keluar }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td class="d-flex justify-content-end gap-1"> 
+            <a href="/absen/{{item.id}}/logbook" class="btn btn-sm btn-primary">Logbook</a>  
+            <form action="/absen/{{item.id}}/absen-keluar" method="post">
+              <button type="submit" class="btn btn-sm btn-cyan">Absen Keluar</button>
+            </form>            
+          </td>
+        </tr>
+        {% endfor %}
       </tbody>
     </table>
   </div>
@@ -62,21 +133,25 @@
   <div class="modal-dialog modal-dialog-centered" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Add a new team</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <div class="modal-body">
         <div class="row mb-3 align-items-end justify-content-center">
           <div class="text-center d-flex flex-column align-items-center">
-            <video id="camera" autoplay playsinline style="display: none; width: 100%; max-height: 300px; border: 1px solid #ccc;"></video>
+            <video id="camera" autoplay playsinline
+              style="display: none; width: 100%; max-height: 300px; border: 1px solid #ccc;"></video>
             <img id="captured-image" style="display: none; width: 100%; max-height: 300px; border: 1px solid #ccc;" />
             <a href="#" id="add-image-btn" class="avatar avatar-upload rounded">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                <path d="M12 5l0 14"></path>
-                <path d="M5 12l14 0"></path>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-camera-plus">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path
+                  d="M12 20h-7a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v3.5" />
+                <path d="M16 19h6" />
+                <path d="M19 16v6" />
+                <path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
               </svg>
-              <span class="avatar-upload-text">Add Image</span>
             </a>
             <button id="capture-btn" class="btn btn-primary mt-3" style="display: none;">Ambil Gambar</button>
             <button id="retake-btn" class="btn btn-secondary mt-3" style="display: none;">Ambil Ulang</button>
@@ -85,7 +160,10 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn me-auto" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Add Team</button>
+        <form action="/absen/store" method="post">
+          <input type="hidden" name="image-base-64" id="image-base-64">
+          <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Simpan</button>
+        </form>
       </div>
     </div>
   </div>
@@ -101,6 +179,7 @@
   const addImageBtn = document.getElementById('add-image-btn');
   const captureBtn = document.getElementById('capture-btn');
   const retakeBtn = document.getElementById('retake-btn');
+  const imageBase64 = document.getElementById('image-base-64');
 
   let stream = null;
   let track = null;
@@ -137,6 +216,8 @@
     const ctx = canvas.getContext('2d');
     ctx.drawImage(camera, 0, 0, canvas.width, canvas.height);
     capturedImage.src = canvas.toDataURL('image/png');
+    imageBase64.value = canvas.toDataURL('image/png');
+    console.log(imageBase64.value)
     capturedImage.style.display = 'block';
     camera.style.display = 'none';
     stopCamera();
@@ -162,10 +243,31 @@
 
   modal.addEventListener('hidden.bs.modal', () => {
     stopCamera();
-    addImageBtn.style.display = 'block';
+    addImageBtn.style.display = 'flex';
+    addImageBtn.style.alignItems = 'center';
     captureBtn.style.display = 'none';
     retakeBtn.style.display = 'none';
     capturedImage.style.display = 'none';
+    camera.style.display = 'none';
+
+  });
+</script>
+<script>
+  function formatTimeIndonesian(datetime) {
+    const options = {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      timeZone: 'Asia/Jakarta'
+    };
+    return new Date(datetime).toLocaleTimeString('id-ID', options);
+  }
+
+  // Proses semua elemen dengan class "datetime"
+  document.querySelectorAll('.datetime').forEach(el => {
+    const rawDateTime = el.getAttribute('data-datetime');
+    const formattedTime = formatTimeIndonesian(rawDateTime);
+    el.textContent = formattedTime;
   });
 </script>
 {% endblock %}

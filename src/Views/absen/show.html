@@ -1,0 +1,35 @@
+{% extends 'Views/layouts/app.html' %}
+
+{% block title %}Presensi{% endblock %}
+{% block page_header%}
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <a href="/" class="btn btn-outline-primary mb-3">Kembali</a>
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h2 class="page-title">
+          Presensi
+        </h2>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card card-sm">
+    <a href="#" class="d-block text-center"><img src="{{absen.foto}}" class="card-img-top" style="width: 600px; height: auto;"></a>
+    <div class="card-body">
+      <div class="d-flex align-items-center">
+        <span class="avatar me-3 rounded" style="background-image: url(./static/avatars/000m.jpg)"></span>
+        <div>
+          <div>{{session['user']['name']}}</div>
+
+        </div>
+        <div class="ms-auto">
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

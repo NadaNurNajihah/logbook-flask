@@ -71,15 +71,41 @@
                         <a class="btn btn-primary btn-sm" href="/user/{{user.id}}/edit">
                             Edit
                         </a>
-                        <form action="/user/{{user.id}}/delete" method="post">
-                            <button class="btn btn-danger btn-sm">Hapus</button>
-                        </form>
+                            <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#modal-hapus-{{ user.id }}">Hapus</button>
                     </td>
-
                 </tr>
+                <div class="modal modal-blur fade" id="modal-hapus-{{ user.id }}" tabindex="-1" style="display: none;" aria-hidden="true">
+                    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+                      <div class="modal-content">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <div class="modal-status bg-danger"></div>
+                        <div class="modal-body text-center py-4">
+                          <!-- Download SVG icon from http://tabler-icons.io/i/alert-triangle -->
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon mb-2 text-danger icon-lg"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M12 9v4"></path><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"></path><path d="M12 16h.01"></path></svg>
+                          <h3>Yakin ingin dihapus?</h3>
+                        <div class="modal-footer">
+                          <div class="w-100">
+                            <div class="row">
+                              <div class="col"><a href="#" class="btn w-100" data-bs-dismiss="modal">
+                                  Batal
+                                </a></div>
+                              <div class="col">
+                                <form action="/user/{{user.id}}/delete" method="post">
+                                    <button class="btn btn-danger w-100" data-bs-dismiss="modal" type="submit">
+                                  Hapus
+                                </button>
+                                </form>
+                            </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 </div>
 {% endblock %}
+
