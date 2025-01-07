@@ -4,3 +4,6 @@ autopep8
 
 # App
 flask
+supabase
+flask_bcrypt
+humanize
