@@ -30,3 +30,14 @@ class AuthController:
     @staticmethod
     def reset_password():
         return render_template('Views/auth/reset-password.html')
+
+    @staticmethod
+    def reset_password_post():
+        data = {
+            'password': bcrypt.generate_password_hash(request.form.get('password')).decode('utf-8')
+        }
+        id = session['user']['id']
+        users = Users()
+        users.updateUser(id,data)
+        session.pop('user', None)
+        return redirect('/login')

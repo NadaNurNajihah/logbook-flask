@@ -130,15 +130,17 @@ def logbook_delete(absen_id,id):
     return LogbookController.delete(absen_id,id)
 
 
-@app.route("/logout")
+@app.route("/logout" , methods=['POST'])
 @login_required
 def logout():
     session.pop('user', None)
     return redirect(url_for('login'))
 
-@app.route("/reset-password", methods=["GET"])
+@app.route("/reset-password", methods=["GET","POST"])
 @login_required
 def reset_password():
+    if request.method == 'POST':
+        return AuthController.reset_password_post()
     return AuthController.reset_password()
 
 

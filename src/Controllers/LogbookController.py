@@ -23,7 +23,7 @@ class LogbookController:
         }
         logbook = Logbook()
         logbook.createLogbook(data)
-        return redirect(url_for('index', absen_id=absen_id))
+        return redirect(url_for('logbook_index', absen_id=absen_id))
 
     @staticmethod
     def edit(absen_id, id):
