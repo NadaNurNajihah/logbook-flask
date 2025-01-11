@@ -5,6 +5,7 @@ from src.Controllers.AuthController import AuthController
 from src.Controllers.UsersController import UsersController
 from src.Controllers.AbsenController import AbsenController
 from src.Controllers.LogbookController import LogbookController
+from src.Controllers.RiwayatConroller import RiwayatController
 from src.utils.helper import get_len_user
 from functools import wraps
 
@@ -129,6 +130,10 @@ def logbook_update(absen_id,id):
 def logbook_delete(absen_id,id):
     return LogbookController.delete(absen_id,id)
 
+@app.route("/riwayat", methods=['GET'])
+@login_required
+def riwayat_index():
+    return RiwayatController.index()
 
 @app.route("/logout" , methods=['POST'])
 @login_required
