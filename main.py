@@ -135,6 +135,11 @@ def logbook_delete(absen_id,id):
 def riwayat_index():
     return RiwayatController.index()
 
+@app.route("/riwayat/cetak-laporan", methods=['GET'])
+@login_required
+def riwayat_cetak_laporan():
+    return RiwayatController.cetak_laporan()
+
 @app.route("/logout" , methods=['POST'])
 @login_required
 def logout():
