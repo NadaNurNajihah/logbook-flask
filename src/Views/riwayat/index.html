@@ -13,6 +13,10 @@
 
       <div class="col-auto ms-auto d-print-none">
         <div class="btn-list">
+          <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-filter">
+            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-filter"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z" /></svg>
+            Filter
+          </button>
           <a class="btn btn-success d-none d-sm-inline-block" href="/riwayat/cetak-laporan">
             <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -36,6 +40,36 @@
 {% endblock %}
 
 {% block content %}
+<div class="card accordion-collapse collapse mb-3" id="collapse-filter">
+  <div class="card-body">
+    <form action="">
+    <div class="mb-3">
+      <label class="form-label">User</label>
+      <div class="form-selectgroup">
+        {% for item in user %}
+        <label class="form-selectgroup-item">
+          <input type="checkbox" name="user[]" value="{{item.id}}" class="form-selectgroup-input">
+          <span class="form-selectgroup-label">{{item.name}}</span>
+        </label>
+        {%endfor%}
+      </div>
+    </div>
+    <div class="mb-3 row">
+      <div class="col">
+        <label class="form-label">Tanggal Mulai</label>
+        <input type="date" class="form-control" name="tanggal_mulai">
+      </div>
+      <div class="col">
+        <label class="form-label">Tanggal Akhir</label>
+        <input type="date" class="form-control" name="tanggal_akhir">
+      </div>
+    </div>
+    <div class="mb-3">
+      <button class="btn btn-primary" type="submit">Filter</button>
+    </div>
+  </form>
+  </div>
+</div>
 <div class="card">
   <div class="card-body">
     <table class="table">

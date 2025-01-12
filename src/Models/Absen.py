@@ -8,13 +8,18 @@ class Absen(Supabase):
         )
         return response.data
 
-    def getAbsenWithUser(self):
-        response = (
-            self.supabase.table("absen")
-                .select("*, users(name)")
-                .execute()
-        )
+    def getAbsenWithUser(self, user=None, tanggal_awal=None, tanggal_akhir=None):
+        query = self.supabase.table("absen").select("*, users(name)")
+        print(user)
+        if user:
+            query = query.in_("user_id", user)
+        if tanggal_awal:
+            query = query.gte("tanggal", tanggal_awal)
+        if tanggal_akhir:
+            query = query.lte("tanggal", tanggal_akhir)
+        response = query.execute()
         return response.data
+    
 
 
     def getAbsenByUserId(self, id):
