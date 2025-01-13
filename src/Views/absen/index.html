@@ -112,13 +112,16 @@
               -
             {% endif %}
           </td>
-          <td>
-            {% if item.has_absen_keluar%}
+          {% if item.has_absen_keluar%}
+          <td class="text-black time" data-time="{{ item.jam_keluar }}">
               {{ item.jam_keluar }}
+            </td>
             {% else %}
+            <td>
+              
               -
+            </td>
             {% endif %}
-          </td>
           <td class="d-flex justify-content-end gap-1"> 
             {% if not item.has_absen_keluar%}
             <form action="/absen/{{item.id}}/absen-keluar" method="post">
@@ -267,6 +270,19 @@
     return new Date(datetime).toLocaleTimeString('id-ID', options);
   }
 
+  function formatJamKeluarIndonesian(datetime){
+    let [hours, minutes, seconds] = datetime.split(":").map(Number);
+    let date = new Date();
+    date.setHours(hours, minutes, seconds);
+    date.setHours(date.getHours() + 7);
+    let newTime = date.toTimeString().split(" ")[0];
+    return newTime
+  }
+  document.querySelectorAll('.time').forEach(el => {
+    const rawDateTime = el.getAttribute('data-time');
+    const formattedTime = formatJamKeluarIndonesian(rawDateTime);
+    el.textContent = formattedTime;
+  });
   // Proses semua elemen dengan class "datetime"
   document.querySelectorAll('.datetime').forEach(el => {
     const rawDateTime = el.getAttribute('data-datetime');

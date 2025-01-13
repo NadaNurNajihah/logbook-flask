@@ -48,10 +48,10 @@
             <tr>
                 <td>{{ i + 1 }}</td>
                 <td>{{absen[i].tanggal}}</td>
-                <td>{{absen[i].created_at}}</td>
+                <td class="datetime" data-datetime="{{absen[i].created_at}}">{{absen[i].created_at}}</td>
                 <td colspan="2">Kamu Belum Membuat Logbook</td>
                 <td>{{absen[i].tanggal_keluar}}</td>
-                <td>{{absen[i].jam_keluar}}</td>
+                <td class="time" data-time="{{absen[i].jam_keluar}}">{{absen[i].jam_keluar}}</td>
                 <td><img src="{{ absen[i].foto }}" width="100" alt=""></td>
             </tr>
             {% else %}
@@ -60,13 +60,13 @@
                 {% if j == 0 %}
                     <td rowspan="{{ absen[i].logbook|length }}">{{ i + 1 }}</td>
                     <td rowspan="{{ absen[i].logbook|length }}">{{absen[i].tanggal}}</td>
-                    <td rowspan="{{ absen[i].logbook|length }}">{{absen[i].created_at}}</td>
+                    <td rowspan="{{ absen[i].logbook|length }}" class="datetime" data-datetime="{{absen[i].created_at}}">{{absen[i].created_at}}</td>
                 {% endif %}
                     <td>{{ absen[i].logbook[j].jam }}</td>
                     <td>{{ absen[i].logbook[j].keterangan }}</td>
                 {% if j == 0 %}
                 <td rowspan="{{ absen[i].logbook|length }}">{{absen[i].tanggal_keluar}}</td>
-                <td rowspan="{{ absen[i].logbook|length }}">{{absen[i].jam_keluar}}</td>
+                <td rowspan="{{ absen[i].logbook|length }}" class="time" data-time="{{absen[i].jam_keluar}}">{{absen[i].jam_keluar}}</td>
                 <td rowspan="{{ absen[i].logbook|length }}"><img src="{{ absen[i].foto }}" width="100" alt=""></td>
                 {% endif %}
             </tr>
@@ -77,6 +77,7 @@
     </table>
 
     <script>
+
         // Automatically trigger the print dialog as soon as the page loads
         window.onload = function () {
             // Create a new window for printing
@@ -128,6 +129,35 @@
                 printWindow.close();
             };
         };
+        function formatTimeIndonesian(datetime) {
+    const options = {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      timeZone: 'Asia/Jakarta'
+    };
+    return new Date(datetime).toLocaleTimeString('id-ID', options);
+  }
+
+  function formatJamKeluarIndonesian(datetime){
+    let [hours, minutes, seconds] = datetime.split(":").map(Number);
+    let date = new Date();
+    date.setHours(hours, minutes, seconds);
+    date.setHours(date.getHours() + 7);
+    let newTime = date.toTimeString().split(" ")[0];
+    return newTime
+  }
+  document.querySelectorAll('.time').forEach(el => {
+    const rawDateTime = el.getAttribute('data-time');
+    const formattedTime = formatJamKeluarIndonesian(rawDateTime);
+    el.textContent = formattedTime;
+  });
+  // Proses semua elemen dengan class "datetime"
+  document.querySelectorAll('.datetime').forEach(el => {
+    const rawDateTime = el.getAttribute('data-datetime');
+    const formattedTime = formatTimeIndonesian(rawDateTime);
+    el.textContent = formattedTime;
+  });
     </script>
 </body>
 
