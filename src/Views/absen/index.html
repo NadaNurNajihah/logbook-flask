@@ -28,6 +28,7 @@
             </svg>
             Cetak Laporan
           </a>
+          {% if not is_last_masuk %}
           <a class="btn btn-primary d-none d-sm-inline-block" data-bs-target="#modal-presensi" data-bs-toggle="modal">
             <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -38,6 +39,7 @@
             </svg>
             Tambah Presensi
           </a>
+          {% endif %}
           <a class="btn btn-primary d-sm-none btn-icon" data-bs-target="#modal-presensi" data-bs-toggle="modal">
             <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"

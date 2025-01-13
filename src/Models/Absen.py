@@ -4,6 +4,7 @@ class Absen(Supabase):
         response = (
             self.supabase.table("absen")
                 .select("*")
+                .order("id", desc=True)
                 .execute()
         )
         return response.data
@@ -27,6 +28,7 @@ class Absen(Supabase):
             self.supabase.table("absen")
                 .select("*")
                 .eq("user_id",id)
+                .order("id", desc=True)
                 .execute()
         )
         return response.data

@@ -9,8 +9,11 @@ class AbsenController:
     def index():
         absen = Absen()
         data = absen.getAbsenByUserId(session['user']['id'])
-        print(data)
-        return render_template('Views/absen/index.html',absen=data)
+        is_last_masuk = 1
+        if len(data) > 0:
+            if data[0]['has_absen_keluar'] == 1:
+                is_last_masuk = 0
+        return render_template('Views/absen/index.html',absen=data, is_last_masuk=is_last_masuk)
         
     @staticmethod
     def store():
