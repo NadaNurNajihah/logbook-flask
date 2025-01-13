@@ -1,2 +1,39 @@
-.venv
+# Ignore Python bytecode
 *.pyc
+*.pyo
+__pycache__/
+
+# Ignore virtual environments
+.venv/
+env/
+venv/
+
+# Ignore pip environment files
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Ignore Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore logs
+*.log
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE-specific settings
+.vscode/
+.idea/
+
+# Ignore test coverage files
+.coverage
+*.cover
+.hypothesis/
+
+# Ignore Python egg files
+*.egg
+*.egg-info/
+dist/
+build/
+*.eggs/
